@@ -1,0 +1,59 @@
+{
+  "name": "shared-memory-image",
+  "version": "1.0.0",
+  "description": "Shared-memory RGBA frame exchange for Windows: named mapping + seqlock + named event, zero-copy views, sealed publish (no torn frames), zero-alloc reads",
+  "main": "index.js",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/true-goniss/shared-memory-image.git"
+  },
+  "os": [
+    "win32"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install": "node-gyp-build",
+    "build": "node-gyp rebuild",
+    "make-prebuild": "prebuildify --napi",
+    "test": "node test/test.js",
+    "stress": "node test/stress.js",
+    "bench": "node test/bench.js"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.0.0",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "node-gyp": "^13.0.0",
+    "prebuildify": "^6.0.1"
+  },
+  "files": [
+    "src/",
+    "binding.gyp",
+    "index.js",
+    "prebuilds/",
+    "examples/",
+    "test/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "shared-memory",
+    "sharedmemory",
+    "ipc",
+    "rgba",
+    "frame",
+    "screen",
+    "windows",
+    "native",
+    "napi",
+    "node-addon-api"
+  ],
+  "gypfile": true,
+  "overrides": {
+    "tar": "^8.1.3"
+  }
+}
